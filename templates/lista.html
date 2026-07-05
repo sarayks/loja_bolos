@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Lista de bolos</h2>
+
+{% if bolos %}
+    {% for bolo in bolos %}
+        <div class="card">
+            <h3>{{ bolo.nome }}</h3>
+
+            <p><strong>Sabor:</strong> {{ bolo.sabor }}</p>
+
+            <p><strong>Preço:</strong> R$ {{ bolo.preco }}</p>
+
+            <p><strong>Categoria:</strong>
+                {% if bolo.categoria %}
+                    {{ bolo.categoria.nome }}
+                {% else %}
+                    Sem categoria
+                {% endif %}
+            </p>
+
+        </div>
+    {% endfor %}
+{% else %}
+    <p>Nenhum bolo cadastrado.</p>
+{% endif %}
+
+{% endblock %}

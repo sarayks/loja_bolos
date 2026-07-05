@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block conteudo %}
+
+<h2>Cadastrar novo bolo</h2>
+
+<form action="/bolos/" method="post">
+
+    <label>Nome do bolo</label>
+    <input
+        type="text"
+        name="nome"
+        placeholder="Ex: Bolo de Chocolate"
+        required
+    >
+
+    <label>Sabor</label>
+    <input
+        type="text"
+        name="sabor"
+        placeholder="Ex: Chocolate"
+        required
+    >
+
+    <label>Preço</label>
+    <input
+        type="number"
+        name="preco"
+        step="0.01"
+        placeholder="0.00"
+        required
+    >
+
+    <label>Categoria</label>
+    <select name="categoria_id" required>
+        {% for categoria in categorias %}
+            <option value="{{ categoria.id }}">
+                {{ categoria.nome }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit">
+        Cadastrar
+    </button>
+
+</form>
+
+{% endblock %}
