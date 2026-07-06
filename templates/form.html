@@ -2,15 +2,20 @@
 
 {% block conteudo %}
 
-<h2>Cadastrar novo bolo</h2>
-
-<form action="/bolos/" method="post">
+{% if bolo %}
+    <h2>Editar bolo</h2>
+    <form action="/editar/{{ bolo.id }}" method="post">
+{% else %}
+    <h2>Cadastrar novo bolo</h2>
+    <form action="/bolos/" method="post">
+{% endif %}
 
     <label>Nome do bolo</label>
     <input
         type="text"
         name="nome"
         placeholder="Ex: Bolo de Chocolate"
+        value="{{ bolo.nome if bolo else '' }}"
         required
     >
 
@@ -19,6 +24,7 @@
         type="text"
         name="sabor"
         placeholder="Ex: Chocolate"
+        value="{{ bolo.sabor if bolo else '' }}"
         required
     >
 
@@ -28,20 +34,28 @@
         name="preco"
         step="0.01"
         placeholder="0.00"
+        value="{{ bolo.preco if bolo else '' }}"
         required
     >
 
     <label>Categoria</label>
     <select name="categoria_id" required>
         {% for categoria in categorias %}
-            <option value="{{ categoria.id }}">
+            <option
+                value="{{ categoria.id }}"
+                {% if bolo and bolo.categoria_id == categoria.id %}selected{% endif %}
+            >
                 {{ categoria.nome }}
             </option>
         {% endfor %}
     </select>
 
     <button type="submit">
-        Cadastrar
+        {% if bolo %}
+            Salvar alterações
+        {% else %}
+            Cadastrar
+        {% endif %}
     </button>
 
 </form>

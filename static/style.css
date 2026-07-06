@@ -1,149 +1,262 @@
-/* ===== GERAL ===== */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
 }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f8f5f2;
-    color: #333;
+body{
+    background:#fff0f6;
+    color:#444;
 }
 
-/* ===== CABEÇALHO ===== */
+/* ===========================
+   HEADER
+=========================== */
 
-header {
-    background: #d2691e;
-    color: white;
-    padding: 20px;
-    text-align: center;
+header{
+    background:#ec407a;
+    color:white;
+    padding:20px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 12px rgba(0,0,0,.15);
 }
 
-header h1 {
-    margin-bottom: 10px;
+header h1{
+    font-size:32px;
 }
 
-nav {
-    margin-top: 10px;
+nav{
+    display:flex;
+    gap:15px;
 }
 
-nav a {
-    text-decoration: none;
-    color: white;
-    margin: 0 15px;
-    font-weight: bold;
-    transition: .3s;
+nav a{
+    text-decoration:none;
+    color:white;
+    background:#d81b60;
+    padding:10px 20px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:.3s;
 }
 
-nav a:hover {
-    color: #ffe7c2;
+nav a:hover{
+    background:#ad1457;
 }
 
-/* ===== CONTEÚDO ===== */
+/* ===========================
+   CONTAINER
+=========================== */
 
-main {
-    max-width: 1000px;
-    margin: 40px auto;
-    padding: 20px;
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
 }
 
-/* ===== TÍTULOS ===== */
-
-h2 {
-    margin-bottom: 20px;
-    text-align: center;
+h2{
+    text-align:center;
+    color:#d81b60;
+    margin-bottom:35px;
+    font-size:32px;
 }
 
-/* ===== CARDS ===== */
+/* ===========================
+   CARDS
+=========================== */
 
-.card {
-    background: white;
-    border-radius: 12px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 5px 12px rgba(0,0,0,.12);
-    transition: .3s;
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
 }
 
-.card:hover {
-    transform: translateY(-6px);
+.card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 8px 20px rgba(236,64,122,.18);
+    transition:.3s;
+    text-align:center;
 }
 
-.card h3 {
-    color: #d2691e;
-    margin-bottom: 10px;
+.card:hover{
+    transform:translateY(-8px);
 }
 
-.card p {
-    margin: 8px 0;
+.card h3{
+    color:#d81b60;
+    margin-bottom:18px;
+    font-size:25px;
 }
 
-/* ===== FORMULÁRIO ===== */
-
-form {
-    background: white;
-    max-width: 550px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 5px 12px rgba(0,0,0,.15);
+.card p{
+    margin:12px 0;
+    font-size:17px;
 }
 
-label {
-    display: block;
-    margin-top: 15px;
-    margin-bottom: 6px;
-    font-weight: bold;
+/* ===========================
+   ETIQUETAS
+=========================== */
+
+.preco{
+    display:inline-block;
+    background:#ffb703;
+    color:white;
+    padding:8px 18px;
+    border-radius:25px;
+    font-weight:bold;
+    margin-top:10px;
+}
+
+.categoria{
+    display:inline-block;
+    background:#f8bbd0;
+    color:#ad1457;
+    padding:8px 18px;
+    border-radius:25px;
+    font-weight:bold;
+    margin-top:15px;
+}
+
+/* ===========================
+   BOTÕES
+=========================== */
+
+.acoes{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+.btn{
+    width:140px;
+    height:45px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+    border-radius:10px;
+
+    background:#42a5f5;
+    color:white;
+    font-weight:bold;
+}
+
+.btn:hover{
+    background:#1e88e5;
+}
+
+.form-excluir{
+    margin:0;
+    padding:0;
+    background:none;
+    box-shadow:none;
+}
+
+.form-excluir button{
+    margin:0;
+}
+
+.btn-perigo{
+    width:140px;
+    height:45px;
+
+    border:none;
+    border-radius:10px;
+
+    background:#e53935;
+    color:white;
+
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.btn-perigo:hover{
+    background:#c62828;
+}
+/* ===========================
+   FORMULÁRIO
+=========================== */
+
+form{
+    max-width:550px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(236,64,122,.18);
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    margin-bottom:8px;
+    color:#d81b60;
+    font-weight:bold;
 }
 
 input,
-select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 15px;
+select{
+    width:100%;
+    padding:12px;
+    border:2px solid #f8bbd0;
+    border-radius:10px;
+    font-size:15px;
 }
 
 input:focus,
-select:focus {
-    outline: none;
-    border-color: #d2691e;
+select:focus{
+    outline:none;
+    border-color:#ec407a;
 }
 
-/* ===== BOTÃO ===== */
+/* botão do formulário */
 
-button {
-    margin-top: 25px;
-    width: 100%;
-    padding: 14px;
-    background: #d2691e;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    transition: .3s;
+form button{
+    width:100%;
+    margin-top:25px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#ec407a;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
 }
 
-button:hover {
-    background: #a85417;
+form button:hover{
+    background:#d81b60;
 }
 
-/* ===== RESPONSIVO ===== */
+/* ===========================
+   RESPONSIVO
+=========================== */
 
-@media (max-width: 700px) {
+@media(max-width:768px){
 
-    main {
-        padding: 15px;
-    }
+header{
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+}
 
-    nav a {
-        display: block;
-        margin: 10px 0;
-    }
+nav{
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
 
 }

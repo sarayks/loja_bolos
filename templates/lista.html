@@ -2,29 +2,61 @@
 
 {% block conteudo %}
 
-<h2>Lista de bolos</h2>
+<h2>🍰 Lista de Bolos</h2>
+
+<div class="cards">
 
 {% if bolos %}
+
     {% for bolo in bolos %}
-        <div class="card">
-            <h3>{{ bolo.nome }}</h3>
 
-            <p><strong>Sabor:</strong> {{ bolo.sabor }}</p>
+    <div class="card">
 
-            <p><strong>Preço:</strong> R$ {{ bolo.preco }}</p>
+        <h3>{{ bolo.nome }}</h3>
 
-            <p><strong>Categoria:</strong>
-                {% if bolo.categoria %}
-                    {{ bolo.categoria.nome }}
-                {% else %}
-                    Sem categoria
-                {% endif %}
-            </p>
+        <p>🍫 <strong>Sabor:</strong> {{ bolo.sabor }}</p>
+
+        <div class="preco">
+            💰 R$ {{ "%.2f"|format(bolo.preco) }}
+        </div>
+
+        <br><br>
+
+        <div class="categoria">
+            🏷
+            {% if bolo.categoria %}
+                {{ bolo.categoria.nome }}
+            {% else %}
+                Sem categoria
+            {% endif %}
+        </div>
+
+        <div class="acoes">
+
+            <a href="/editar/{{ bolo.id }}" class="btn">
+                ✏️ Editar
+            </a>
+
+            <form action="/excluir/{{ bolo.id }}" method="post" class="form-excluir">
+
+                <button type="submit" class="btn-perigo">
+                    🗑️ Excluir
+                </button>
+
+            </form>
 
         </div>
+
+    </div>
+
     {% endfor %}
+
 {% else %}
-    <p>Nenhum bolo cadastrado.</p>
+
+<p>Nenhum bolo cadastrado.</p>
+
 {% endif %}
+
+</div>
 
 {% endblock %}

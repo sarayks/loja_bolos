@@ -61,6 +61,53 @@ def novo_bolo(request: Request, db: Session = Depends(get_db)):
         }
     )
 
+@app.get("/editar/{bolo_id}", response_class=HTMLResponse)
+def editar_bolo(bolo_id: int, request: Request, db: Session = Depends(get_db)):
+
+    bolo = db.query(Bolo).filter(Bolo.id == bolo_id).first()
+    categorias = db.query(Categoria).all()
+
+    return templates.TemplateResponse(
+        request=request,
+        name="form.html",
+        context={
+            "bolo": bolo,
+            "categorias": categorias
+        }
+    )
+
+@app.post("/editar/{bolo_id}")
+def salvar_edicao(
+    bolo_id: int,
+    nome: str = Form(...),
+    sabor: str = Form(...),
+    preco: float = Form(...),
+    categoria_id: int = Form(...),
+    db: Session = Depends(get_db)
+):
+
+    bolo = db.query(Bolo).filter(Bolo.id == bolo_id).first()
+
+    bolo.nome = nome
+    bolo.sabor = sabor
+    bolo.preco = preco
+    bolo.categoria_id = categoria_id
+
+    db.commit()
+
+    return RedirectResponse("/", status_code=303)
+
+@app.post("/excluir/{bolo_id}")
+def excluir_bolo(bolo_id: int, db: Session = Depends(get_db)):
+
+    bolo = db.query(Bolo).filter(Bolo.id == bolo_id).first()
+
+    if bolo:
+        db.delete(bolo)
+        db.commit()
+
+    return RedirectResponse("/", status_code=303)
+
 
 # =========================
 # CATEGORIAS
